@@ -15,7 +15,7 @@ const reset = () => {
 </script>
 
 <template>
-  <div class="flex flex-col w-full p-5">
+  <div class="w-full flex items-center justify-center p-5">
     <div class="flex h-40 border overflow-hidden p-2">
       <div
         class="w-50 border shrink-0 flex flex-col transition duration-3000 ease-in"
@@ -27,9 +27,19 @@ const reset = () => {
         <div class="h-2 bg-amber-300"></div>
       </div>
     </div>
-    <div class="mt-10 flex gap-4">
-      <Button @click="start">Start</Button>
-      <Button variant="outline" @click="reset">Reset</Button>
+    <div class="absolute">
+      <div class="mb-10">
+        <Button variant="outline" @click="reset">Reset</Button>
+      </div>
+      <div
+        class="size-100 rounded-full border flex justify-center overflow-hidden"
+      >
+        <div class="h-full w-1 bg-black"></div>
+      </div>
+
+      <div class="mt-10">
+        <Button @click="start">Start</Button>
+      </div>
     </div>
   </div>
 </template>
