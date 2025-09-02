@@ -33,9 +33,7 @@ const reset = () => {
       </div>
 
       <div class="flex flex-col">
-        <div
-          class="size-100 rounded-full border flex items-center justify-center"
-        >
+        <div class="size-100 rounded-full flex items-center justify-center">
           <ScrollCard :items="items" :translateX="translateX" />
         </div>
       </div>
@@ -48,7 +46,7 @@ const reset = () => {
       class="absolute size-full flex items-center justify-center pointer-events-none backdrop-blur-[2px]"
     >
       <div
-        class="absolute size-100 bg-white rounded-full border flex items-center justify-center overflow-hidden"
+        class="absolute size-100 bg-[#9e97977d] rounded-full flex items-center justify-center overflow-hidden"
       >
         <ScrollCard class="scale-116" :items="items" :translateX="translateX" />
         <div class="absolute h-35 w-1 bg-amber-400 scale-116"></div>

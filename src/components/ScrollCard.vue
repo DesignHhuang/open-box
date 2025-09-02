@@ -22,7 +22,10 @@ const rarityColors: any = {
       v-for="i in items"
       :style="`translate: ${translateX + 8}px;`"
     >
-      <div class="flex-auto flex items-center justify-center">
+      <div
+        class="flex-auto flex items-center justify-center"
+        :style="`background: ${rarityColors[i.rarity]};`"
+      >
         {{ i.name }}
       </div>
       <div class="h-2" :style="`background: ${rarityColors[i.rarity]};`"></div>
