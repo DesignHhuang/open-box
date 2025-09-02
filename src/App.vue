@@ -2,8 +2,11 @@
 import { ref } from "vue";
 import { Button } from "@/components/ui/button";
 import ScrollCard from "./components/ScrollCard.vue";
+import { getRandomItemsSimple } from "@/lib/helper";
+import { skins } from "./views/cases/data";
 
-const translateX = ref(-10);
+const translateX = ref(0);
+const items = ref<any[]>([]);
 
 function getRandomIntExclusive(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min - 1)) + min + 1;
@@ -15,8 +18,8 @@ const start = () => {
 };
 
 const reset = () => {
-  const randomValue: number = getRandomIntExclusive(10, 220);
-  translateX.value = -randomValue;
+  items.value = getRandomItemsSimple(skins, 40);
+  translateX.value = 0;
 };
 </script>
 
@@ -33,7 +36,7 @@ const reset = () => {
         <div
           class="size-100 rounded-full border flex items-center justify-center"
         >
-          <ScrollCard :translateX="translateX" />
+          <ScrollCard :items="items" :translateX="translateX" />
         </div>
       </div>
 
@@ -47,7 +50,7 @@ const reset = () => {
       <div
         class="absolute size-100 bg-white rounded-full border flex items-center justify-center overflow-hidden"
       >
-        <ScrollCard class="scale-116" :translateX="translateX" />
+        <ScrollCard class="scale-116" :items="items" :translateX="translateX" />
         <div class="absolute h-35 w-1 bg-amber-400 scale-116"></div>
       </div>
     </div>
